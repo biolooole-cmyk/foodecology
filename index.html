@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Екологічні ланцюги та закони природи</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container" id="main-container">
+        <!-- Left Panel - Controls -->
+        <div class="left-panel">
+            <div class="panel-header">
+                <h1>Екологічні ланцюги та закони природи</h1>
+                <button id="theme-toggle" class="theme-toggle" title="Перемкнути тему">🌓</button>
+            </div>
+            
+            <div class="control-group">
+                <label for="ecosystem-select">Тип екосистеми:</label>
+                <select id="ecosystem-select">
+                    <option value="meadow">Луг</option>
+                    <option value="forest">Ліс</option>
+                    <option value="pond">Водойма</option>
+                </select>
+            </div>
+
+            <div class="control-section">
+                <h3>Продуценти (Рівень 1)</h3>
+                <div class="control-group">
+                    <label for="producers1-slider">Трави/Водорості: <span id="producers1-value">40</span></label>
+                    <input type="range" id="producers1-slider" min="10" max="100" value="40" step="5">
+                </div>
+                <div class="control-group">
+                    <label for="producers2-slider">Кущі/Фітопланктон: <span id="producers2-value">30</span></label>
+                    <input type="range" id="producers2-slider" min="5" max="80" value="30" step="5">
+                </div>
+            </div>
+
+            <div class="control-section">
+                <h3>Травоїдні (Рівень 2)</h3>
+                <div class="control-group">
+                    <label for="herbivores1-slider">Дрібні травоїдні: <span id="herbivores1-value">25</span></label>
+                    <input type="range" id="herbivores1-slider" min="5" max="60" value="25" step="5">
+                </div>
+                <div class="control-group">
+                    <label for="herbivores2-slider">Великі травоїдні: <span id="herbivores2-value">15</span></label>
+                    <input type="range" id="herbivores2-slider" min="2" max="40" value="15" step="2">
+                </div>
+            </div>
+
+            <div class="control-section">
+                <h3>Хижаки (Рівень 3)</h3>
+                <div class="control-group">
+                    <label for="predators1-slider">Дрібні хижаки: <span id="predators1-value">12</span></label>
+                    <input type="range" id="predators1-slider" min="2" max="30" value="12" step="2">
+                </div>
+                <div class="control-group">
+                    <label for="predators2-slider">Великі хижаки: <span id="predators2-value">5</span></label>
+                    <input type="range" id="predators2-slider" min="1" max="15" value="5" step="1">
+                </div>
+            </div>
+
+            <div class="control-section">
+                <h3>Фактори середовища</h3>
+                <div class="control-group">
+                    <label for="water-slider">Рівень води: <span id="water-value">Норма</span></label>
+                    <input type="range" id="water-slider" min="0" max="100" value="70" step="5">
+                    <div class="slider-labels">
+                        <span>Посуха</span>
+                        <span>Норма</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label for="climate-slider">Клімат: <span id="climate-value">Помірний</span></label>
+                    <input type="range" id="climate-slider" min="0" max="100" value="50" step="10">
+                    <div class="slider-labels">
+                        <span>Холодний</span>
+                        <span>Спекотний</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label for="pollution-slider">Забруднення: <span id="pollution-value">0%</span></label>
+                    <input type="range" id="pollution-slider" min="0" max="100" value="0" step="5">
+                </div>
+
+                <div class="control-group">
+                    <label for="human-activity-slider">Діяльність людини: <span id="human-activity-value">Нейтрально</span></label>
+                    <input type="range" id="human-activity-slider" min="-50" max="50" value="0" step="10">
+                    <div class="slider-labels">
+                        <span>Відновлення</span>
+                        <span>Руйнування</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button id="start-btn" class="btn btn-primary">▶ Запустити симуляцію</button>
+                <button id="pause-btn" class="btn btn-secondary" disabled>⏸ Пауза</button>
+                <button id="reset-btn" class="btn btn-secondary">🔄 Скинути</button>
+            </div>
+
+            <div class="info-box">
+                <h3>Екологічні закони:</h3>
+                <ul>
+                    <li><strong>Закон трофічних рівнів:</strong> ~10% енергії передається між рівнями</li>
+                    <li><strong>Закон обмежувального фактора:</strong> Найслабша ланка визначає систему</li>
+                    <li><strong>Вантажопідйомність:</strong> Максимальна кількість особин, яку може підтримати екосистема</li>
+                    <li><strong>Трофічний каскад:</strong> Зміни на одному рівні впливають на всі інші</li>
+                    <li><strong>Саморегуляція:</strong> Екосистема прагне до рівноваги</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Center Area - Visualization -->
+        <div class="center-area">
+            <div class="canvas-container">
+                <canvas id="simulation-canvas"></canvas>
+                <div id="time-display">Екологічний рік: <span id="year-value">0</span></div>
+                <div id="ecosystem-health" class="health-indicator">
+                    <span>Здоров'я екосистеми: </span>
+                    <span id="health-value">100%</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Panel - Analysis & Feedback -->
+        <div class="right-panel">
+            <h2>Аналіз екосистеми</h2>
+            
+            <div class="feedback-box" id="feedback-box">
+                <h3>Пояснення:</h3>
+                <p id="feedback-text">Налаштуйте параметри та запустіть симуляцію для початку дослідження.</p>
+            </div>
+
+            <div class="laws-indicator">
+                <h3>Активні екологічні закони:</h3>
+                <div id="laws-list" class="laws-list">
+                    <div class="law-item" data-law="trophic">Закон трофічних рівнів</div>
+                    <div class="law-item" data-law="limiting">Закон обмежувального фактора</div>
+                    <div class="law-item" data-law="carrying">Вантажопідйомність</div>
+                    <div class="law-item" data-law="cascade">Трофічний каскад</div>
+                    <div class="law-item" data-law="regulation">Саморегуляція</div>
+                </div>
+            </div>
+
+            <div class="pyramid-container">
+                <h3>Піраміди екосистеми:</h3>
+                <div class="pyramid-tabs">
+                    <button class="pyramid-tab active" data-pyramid="energy">Енергія</button>
+                    <button class="pyramid-tab" data-pyramid="biomass">Біомаса</button>
+                    <button class="pyramid-tab" data-pyramid="population">Популяція</button>
+                </div>
+                <canvas id="pyramid-canvas"></canvas>
+            </div>
+
+            <div class="energy-display">
+                <h3>Енергетичні рівні:</h3>
+                <div class="energy-bar">
+                    <label>Продуценти:</label>
+                    <div class="bar-container">
+                        <div class="bar" id="energy-producers" style="width: 100%; background: #4CAF50;"></div>
+                        <span id="energy-producers-value">100%</span>
+                    </div>
+                </div>
+                <div class="energy-bar">
+                    <label>Травоїдні:</label>
+                    <div class="bar-container">
+                        <div class="bar" id="energy-herbivores" style="width: 0%; background: #FFC107;"></div>
+                        <span id="energy-herbivores-value">0%</span>
+                    </div>
+                </div>
+                <div class="energy-bar">
+                    <label>Хижаки:</label>
+                    <div class="bar-container">
+                        <div class="bar" id="energy-predators" style="width: 0%; background: #F44336;"></div>
+                        <span id="energy-predators-value">0%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="population-graph">
+                <h3>Динаміка популяцій:</h3>
+                <canvas id="graph-canvas"></canvas>
+            </div>
+
+            <div class="stats-box">
+                <h3>Статистика:</h3>
+                <div class="stat-item">
+                    <span>Всього продуцентів:</span>
+                    <span id="stat-producers">0</span>
+                </div>
+                <div class="stat-item">
+                    <span>Всього травоїдних:</span>
+                    <span id="stat-herbivores">0</span>
+                </div>
+                <div class="stat-item">
+                    <span>Всього хижаків:</span>
+                    <span id="stat-predators">0</span>
+                </div>
+                <div class="stat-item">
+                    <span>Вантажопідйомність:</span>
+                    <span id="stat-carrying">0</span>
+                </div>
+                <div class="stat-item">
+                    <span>Ефективність передачі:</span>
+                    <span id="stat-efficiency">0%</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
